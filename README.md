@@ -1,0 +1,28 @@
+# claude-skills
+
+Mes skills Claude Code personnels, versionnés.
+
+## Fonctionnement
+
+Chaque dossier de `skills/` est relié par lien symbolique dans `~/.claude/skills/`.
+Claude Code lit les skills de `~/.claude/skills/` dans **tous les projets**, donc :
+
+- **Modifier un skill** → éditer ici, c'est actif immédiatement partout. Rien à migrer.
+- **Ajouter un skill** → créer `skills/<nom>/SKILL.md`, puis lancer `./install.sh` une fois.
+- **Nouvelle machine** → cloner le repo, lancer `./install.sh`.
+
+`~/.claude/skills/synced/` est géré par claude.ai : ne pas y toucher.
+
+## Global ou projet ?
+
+- **Ici (global)** : ma façon de travailler, valable dans tous les projets.
+- **Dans le projet** (`<repo>/.claude/skills/`) : ce qui dépend d'un projet (DA, conventions).
+  Ces skills vivent avec le code du projet, pas ici.
+
+## Skills
+
+| Skill | Rôle |
+|---|---|
+| `comment-code` | Commentaires JSDoc structurés |
+| `dev-o-top` | Posture dev senior rigoureux (« tu es un dev o top ») |
+| `nextjs-senior-dev` | Prise de contexte d'un projet Next.js |
