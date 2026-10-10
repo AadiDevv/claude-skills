@@ -24,6 +24,7 @@ Claude Code lit les skills de `~/.claude/skills/` dans **tous les projets**, don
 | Skill | Rôle |
 |---|---|
 | `anti-ui-ia` | Signatures « UI générée par IA » à éviter, avant toute UI ou revue visuelle |
+| `bug-en-bref` | Explication brève et scannable d'un bug : problème + conséquences |
 | `comment-code` | Commentaires JSDoc structurés |
 | `dev-o-top` | Posture dev senior rigoureux (« tu es un dev o top ») |
 | `nextjs-senior-dev` | Prise de contexte d'un projet Next.js |
