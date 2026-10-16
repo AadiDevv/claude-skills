@@ -9,7 +9,10 @@ description: >
   apprendre un concept, une notion, une techno ou un mécanisme : « explique-moi
   comment marche X », « je comprends pas X », « c'est quoi X au fond », « aide-moi
   à comprendre », « apprends-moi X », « je veux comprendre en profondeur »,
-  « fais-moi un cours », « mode prof », « mode mentor ». Déclenche aussi quand,
+  « fais-moi un cours », « mode prof », « mode mentor ». Déclenche aussi dès que
+  l'utilisateur emploie le mot « pédagogique » ou « pédagogiquement » (« on avance
+  pédagogiquement », « explique-moi pédagogiquement », « de façon pédagogique »),
+  même au détour d'une demande pratique. Déclenche aussi quand,
   après l'explication d'un bug, l'utilisateur veut comprendre le mécanisme
   derrière. NE PAS déclencher pour l'explication rapide d'un bug ou d'une erreur
   (c'est le rôle de bug-en-bref).

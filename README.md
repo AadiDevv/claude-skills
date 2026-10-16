@@ -28,4 +28,5 @@ Claude Code lit les skills de `~/.claude/skills/` dans **tous les projets**, don
 | `comprendre` | Mentor socratique pour comprendre un concept, en 3 niveaux (express, guidé, approfondi) |
 | `comment-code` | Commentaires JSDoc structurés |
 | `dev-o-top` | Posture dev senior rigoureux (« tu es un dev o top ») |
+| `explorer-figma` | Pistes d'interface et parcours utilisateurs maquettés dans Figma avant de coder, lecture des commentaires |
 | `nextjs-senior-dev` | Prise de contexte d'un projet Next.js |
