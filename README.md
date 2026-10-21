@@ -27,6 +27,7 @@ Claude Code lit les skills de `~/.claude/skills/` dans **tous les projets**, don
 | `bug-en-bref` | Explication brève et scannable d'un bug : problème + conséquences |
 | `comprendre` | Mentor socratique pour comprendre un concept, en 3 niveaux (express, guidé, approfondi) |
 | `comment-code` | Commentaires JSDoc structurés |
+| `deployer-dll-proxy-windev` | Compiler le proxy et remplacer les DLL de `DllDotNet` pour tester une modif C# dans WinDev |
 | `doc-par-couches` | Doc de projet par niveaux de zoom : vue d'ensemble des acteurs, puis une page par acteur (divulgation progressive, C4) |
 | `dev-o-top` | Posture dev senior rigoureux (« tu es un dev o top ») |
 | `explorer-figma` | Pistes d'interface et parcours utilisateurs maquettés dans Figma avant de coder, lecture des commentaires |
