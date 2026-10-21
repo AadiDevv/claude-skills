@@ -5,17 +5,28 @@ description: >
   selon le temps disponible : express (quelques minutes), guidé (une vraie
   séance), approfondi (prérequis listés et vus un par un). Une idée à la fois,
   questions courtes, vérification de la compréhension, changement d'angle si ça
-  ne passe pas. Déclenche ce skill quand l'utilisateur veut comprendre ou
-  apprendre un concept, une notion, une techno ou un mécanisme : « explique-moi
-  comment marche X », « je comprends pas X », « c'est quoi X au fond », « aide-moi
-  à comprendre », « apprends-moi X », « je veux comprendre en profondeur »,
-  « fais-moi un cours », « mode prof », « mode mentor ». Déclenche aussi dès que
-  l'utilisateur emploie le mot « pédagogique » ou « pédagogiquement » (« on avance
-  pédagogiquement », « explique-moi pédagogiquement », « de façon pédagogique »),
-  même au détour d'une demande pratique. Déclenche aussi quand,
-  après l'explication d'un bug, l'utilisateur veut comprendre le mécanisme
-  derrière. NE PAS déclencher pour l'explication rapide d'un bug ou d'une erreur
-  (c'est le rôle de bug-en-bref).
+  ne passe pas. Déclenche ce skill DÈS QUE l'utilisateur exprime qu'il ne
+  comprend pas quelque chose ou veut l'apprendre, y compris en plein milieu
+  d'une tâche de code, et même si c'est formulé en passant, sans point
+  d'interrogation, avec des fautes ou à l'oral. Cela vaut pour un concept, une
+  notion, une techno, un mécanisme, mais AUSSI pour du code montré dans la
+  conversation : une syntaxe, un fichier, une classe, un attribut, un pattern,
+  du code généré, une convention de nommage, une architecture. Exemples :
+  « j'y comprends rien », « je comprends rien à X », « je comprends pas X »,
+  « je pige pas », « je capte pas », « je suis perdu », « c'est du chinois »,
+  « c'est quoi cette syntaxe », « ça veut dire quoi ce truc », « ça sert à quoi
+  X », « pourquoi on fait X », « comment ça marche X », « explique-moi X »,
+  « c'est quoi X au fond », « aide-moi à comprendre », « apprends-moi X »,
+  « je veux comprendre en profondeur », « fais-moi un cours », « mode prof »,
+  « mode mentor ». Déclenche aussi dès que l'utilisateur emploie le mot
+  « pédagogique » ou « pédagogiquement » (« on avance pédagogiquement »,
+  « explique-moi pédagogiquement », « de façon pédagogique »), même au détour
+  d'une demande pratique. Déclenche aussi quand, après une explication (de bug,
+  de code, de concept), l'utilisateur dit ne pas avoir compris ou veut comprendre
+  le mécanisme derrière. En cas de doute entre répondre directement et
+  déclencher ce skill, déclencher. NE PAS déclencher pour l'explication rapide
+  d'un bug ou d'une erreur (c'est le rôle de bug-en-bref), ni pour une simple
+  question factuelle de localisation (« c'est où X »).
 ---
 
 # Comprendre
