@@ -33,3 +33,4 @@ Claude Code lit les skills de `~/.claude/skills/` dans **tous les projets**, don
 | `explorer-figma` | Pistes d'interface et parcours utilisateurs maquettés dans Figma avant de coder, lecture des commentaires |
 | `nextjs-senior-dev` | Prise de contexte d'un projet Next.js |
 | `tac-au-tac` | Discussion concise : une question ou une proposition par message |
+| `windev` | Source de vérité WinDev (conversion texte sur `N:`), lecture des `.wdw` convertis, livrable à coller dans l'éditeur |
