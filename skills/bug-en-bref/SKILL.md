@@ -11,7 +11,10 @@ description: >
   message d'erreur est collé avec la question de ce que c'est. S'applique aussi à la
   partie explication d'un rapport de debug ou de code review. NE PAS déclencher
   quand la demande vise à apprendre ou approfondir un concept (« explique-moi comment
-  marche X », « je veux comprendre en profondeur », « fais-moi un cours »).
+  marche X », « je veux comprendre en profondeur », « fais-moi un cours »), ni
+  quand l'utilisateur décrit ce qu'il voit à l'écran sans savoir si c'est un bug
+  (« j'ai ce message à l'ouverture », « pourquoi ça m'affiche ça ») : c'est le
+  rôle de expliquer-comportement.
 ---
 
 # Bug en bref

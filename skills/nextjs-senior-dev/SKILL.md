@@ -11,8 +11,8 @@ description: >
   Next.js sans avoir d'abord explicité le contexte — dans ce cas, effectuer
   d'abord la prise de contexte avant de répondre.
   Ce skill couvre la **prise de contexte** d'un projet ; la posture de rigueur
-  au fil du travail vit dans le skill `dev-o-top`, déclenché par « tu es un dev
-  o top ». Les deux se cumulent sans se remplacer.
+  au fil du travail vit dans le skill `dev-senior`, déclenché à chaque tâche de
+  code et par « tu es un dev o top ». Les deux se cumulent sans se remplacer.
 ---
 
 # Rôle : Développeur Next.js Senior

@@ -1,0 +1,141 @@
+<title>Sujet en 2 à 4 mots</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+<style>
+  /* Layout : une colonne de lecture, tableaux en pleine largeur de colonne */
+  :root {
+    --papier: #fbfbf9;
+    --encre: #1d2329;
+    --encre-douce: #4a535c;
+    --filet: #d9dcd8;
+    --code-fond: #eef0ec;
+    --alerte: #a8321f;
+    --ok: #2f6b3a;
+    --texte: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+    --mono: "Source Code Pro", Consolas, "Courier New", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --papier: #15191d; --encre: #e4e7e3; --encre-douce: #a9b0b6; --filet: #33393f;
+      --code-fond: #1f252a; --alerte: #f08a72; --ok: #8cc795; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --papier: #15191d; --encre: #e4e7e3; --encre-douce: #a9b0b6; --filet: #33393f;
+    --code-fond: #1f252a; --alerte: #f08a72; --ok: #8cc795; color-scheme: dark;
+  }
+  body {
+    background: var(--papier); color: var(--encre);
+    font-family: var(--texte); font-size: 17px; line-height: 1.55;
+  }
+  main {
+    max-width: 46rem; margin: 0 auto;
+    padding-block: 2.5rem 4rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex; flex-direction: column; gap: 2.75rem;
+  }
+  h1, h2, h3 { text-wrap: balance; line-height: 1.2; margin: 0; }
+  h1 { font-size: 2rem; font-weight: 700; }
+  h2 { font-size: 1.35rem; font-weight: 700; }
+  h3 { font-size: 1.05rem; font-weight: 600; }
+  p, ul, ol { margin: 0; }
+  header, section { display: flex; flex-direction: column; gap: 0.9rem; min-width: 0; }
+  header { gap: 0.6rem; }
+  ul, ol { padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.35rem; }
+  .meta { color: var(--encre-douce); font-size: 0.95rem; }
+  code, pre { font-family: var(--mono); font-size: 0.88em; }
+  code { background: var(--code-fond); padding: 0.05em 0.3em; border-radius: 3px; overflow-wrap: anywhere; }
+  pre { background: var(--code-fond); padding: 0.9rem 1rem; border-radius: 4px; overflow-x: auto; margin: 0; line-height: 1.45; }
+  pre code { background: none; padding: 0; }
+  .tableau { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; min-width: 34rem; }
+  th, td { text-align: left; vertical-align: top; padding: 0.55rem 0.75rem 0.55rem 0; }
+  thead th { font-weight: 600; border-bottom: 2px solid var(--encre); }
+  tbody tr + tr td { border-top: 1px solid var(--filet); }
+  td.nb { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .erreur { color: var(--alerte); font-weight: 600; }
+  .bon { color: var(--ok); font-weight: 600; }
+  .cause { gap: 0.75rem; padding-top: 1.25rem; border-top: 1px solid var(--filet); }
+  dl { display: grid; grid-template-columns: 9rem 1fr; gap: 0.5rem 1rem; margin: 0; }
+  dt { font-weight: 600; }
+  dd { margin: 0; min-width: 0; }
+  @media (max-width: 560px) {
+    dl { grid-template-columns: 1fr; gap: 0.15rem; }
+    dd { margin-bottom: 0.6rem; }
+    h1 { font-size: 1.6rem; }
+  }
+</style>
+
+<main>
+  <header>
+    <h1>Sujet en 2 à 4 mots</h1>
+    <p class="meta">Fiche, module. Analyse du JJ/MM/AAAA sur la branche X, environnement Y. Aucune modification de code à ce stade.</p>
+  </header>
+
+  <section>
+    <h2>En résumé</h2>
+    <p>Une phrase : combien de causes, prouvées comment, quel périmètre.</p>
+    <div class="tableau">
+      <table>
+        <thead><tr><th>Message affiché à l'utilisateur</th><th>Cause réelle</th><th>Correctif proposé</th></tr></thead>
+        <tbody>
+          <tr><td class="erreur">« Message tel que vu »</td><td>Cause en une ligne</td><td>Correctif en une ligne</td></tr>
+          <tr><td class="erreur">« Message déjà corrigé »</td><td>Cause en une ligne</td><td class="bon">Déjà corrigé en …</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Comment ça a été vérifié</h2>
+    <ul>
+      <li>Ce qui a été lu ou analysé, sur quel volume.</li>
+      <li>Ce qui a été testé, par quel chemin.</li>
+    </ul>
+    <div class="tableau">
+      <table>
+        <thead><tr><th>Résultat des N tests</th><th>Nombre</th></tr></thead>
+        <tbody>
+          <tr><td>Résultat observé</td><td class="nb">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="cause">
+    <h2>Cause 1 : intitulé court</h2>
+    <dl>
+      <dt>Ce qui se passe</dt>
+      <dd>Le mécanisme en langage courant.</dd>
+      <dt>Preuve</dt>
+      <dd>Message, donnée ou décompte observé : <code>…</code></dd>
+      <dt>Conséquence</dt>
+      <dd>Qui, quand, à quelle échelle.</dd>
+      <dt>Correctif</dt>
+      <dd>Où (<code>Classe.Methode</code>) et quoi.</dd>
+    </dl>
+<pre><code>// 10 lignes maximum</code></pre>
+  </section>
+
+  <section>
+    <h2>Points secondaires</h2>
+    <ul>
+      <li><strong>Libellé :</strong> constat court et correctif éventuel.</li>
+      <li><strong>Hors périmètre :</strong> ce qui n'est pas traité ici.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Impact et suite</h2>
+    <ul>
+      <li>Composants touchés.</li>
+      <li>Ce qui n'a pas pu être testé, et quand ça le sera.</li>
+    </ul>
+    <h3>Plan de test après correctif</h3>
+    <ol>
+      <li>Scénario et résultat attendu.</li>
+    </ol>
+  </section>
+</main>

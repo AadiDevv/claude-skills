@@ -75,3 +75,22 @@ l'élément de la gestion de sources. Le livrable est donc :
 2. le code WLangage exact à coller, événement par événement, en reprenant le
    style du code existant (classes `CLSQL`, `oSql:Col(n, sId)`, syntaxe française),
 3. les étapes de test et la réintégration.
+
+Ce livrable se fait **toujours** sous forme de guide HTML surligné (événement
+complet, lignes ajoutées en vert, bouton de copie) : charger le sous-skill
+[`windev-guide-modif`](../windev-guide-modif/SKILL.md). Jamais de consignes du
+type « insère X après la ligne Y ».
+
+## Expliquer un comportement
+
+Quand l'utilisateur demande pourquoi un écran WinDev se comporte de telle façon
+(message à l'ouverture, liste vide…), répondre avec le skill
+[`expliquer-comportement`](../expliquer-comportement/SKILL.md) : couche 1 (vue
+utilisateur, sans code) par défaut, code seulement sur demande.
+
+## Sous-skills
+
+| Skill | Rôle |
+|---|---|
+| `windev-guide-modif` | Mise en forme du livrable d'une modif : guide HTML pas à pas, code complet surligné, copie en un clic |
+| `deployer-dll-proxy-windev` | Tester côté WinDev une modif C# du Noyau / proxy (copie des DLL) |

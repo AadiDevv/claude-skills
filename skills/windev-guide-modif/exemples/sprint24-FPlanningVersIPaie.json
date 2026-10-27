@@ -1,0 +1,122 @@
+{
+  "titre": "Sprint 24 : Matricule, Date d'entrée, Code motif",
+  "titreOnglet": "Sprint 24 FPlanningVersIPaie",
+  "sousTitre": "Fenêtre <b>FPlanningVersIPaie</b> · Composant Planning (GRC)",
+  "source": "N:/dev/cyril/Conversion_WINDEV_TXT/COMPOSANTS/GRC/Composant Planning/FPlanningVersIPaie.wdw",
+  "etapes": [
+    {
+      "titre": "Créer les 3 colonnes de la table",
+      "ou": ["Champ <b>TBLH_PLANNING</b>", "Description", "Colonnes"],
+      "alerte": "<b>Les créer en dernier, après COL_B_TACHE.</b> TableAjouteLigne / TableAjouteFils remplissent les colonnes dans l'ordre de la table : une colonne insérée au milieu décalerait toutes les valeurs.",
+      "tableau": {
+        "entetes": ["Nom", "Type", "Titre"],
+        "lignes": [
+          ["COL_MATRICULE", "Texte", "Matricule"],
+          ["COL_DATE_ENTREE", "Date · masque JJ/MM/AAAA · valeur retournée AAAAMMJJ", "Date d'entrée"],
+          ["COL_MOTIF_CODE", "Texte", "Code motif"]
+        ]
+      }
+    },
+    {
+      "titre": "Bouton Rechercher",
+      "ou": ["Champ <b>BTn_RECHERCHER</b>", "événement <b>Clic</b>"],
+      "notes": [
+        "Les 2 requêtes SQL récupèrent en plus <code>COL_MATRICULE</code> et <code>COL_DATE_ENTREE</code> (fin de ligne surlignée).",
+        "Ligne collaborateur : matricule + date d'entrée.",
+        "Lignes de tâche (les 2 branches) : matricule + date d'entrée + code motif."
+      ],
+      "from": 297, "to": 415,
+      "appends": {
+        "308": ", COL_MATRICULE, COL_DATE_ENTREE",
+        "321": ", COL_MATRICULE, COL_DATE_ENTREE"
+      },
+      "after": {
+        "367": [
+          "\t\t\tTBLH_PLANNING[iind].COL_MATRICULE = osql:ColNom(\"COL_MATRICULE\",sid)",
+          "\t\t\tTBLH_PLANNING[iind].COL_DATE_ENTREE = osql:ColNom(\"COL_DATE_ENTREE\",sid)"
+        ],
+        "385": [
+          "\t\t\t\t\t\tTBLH_PLANNING[iIndFils].COL_MATRICULE = osql:ColNom(\"COL_MATRICULE\",sid2)",
+          "\t\t\t\t\t\tTBLH_PLANNING[iIndFils].COL_DATE_ENTREE = osql:ColNom(\"COL_DATE_ENTREE\",sid2)",
+          "\t\t\t\t\t\tTBLH_PLANNING[iIndFils].COL_MOTIF_CODE = osql:ColNom(\"MOTIFABS_CODE_PAIE\",sid2)"
+        ],
+        "394": [
+          "\t\t\t\t\t\tTBLH_PLANNING[iIndFils].COL_MATRICULE = osql:ColNom(\"COL_MATRICULE\",sid2)",
+          "\t\t\t\t\t\tTBLH_PLANNING[iIndFils].COL_DATE_ENTREE = osql:ColNom(\"COL_DATE_ENTREE\",sid2)",
+          "\t\t\t\t\t\tTBLH_PLANNING[iIndFils].COL_MOTIF_CODE = osql:ColNom(\"MOTIFABS_CODE_PAIE\",sid2)"
+        ]
+      }
+    },
+    {
+      "titre": "Bouton Exporter la liste sous Excel",
+      "ou": ["Champ <b>BTN_Export_Excel</b>", "événement <b>Clic</b>"],
+      "notes": [
+        "Colonnes 6, 7, 8 : largeurs + en-têtes.",
+        "Ligne collaborateur (2 endroits : lignes cochées et interrupteur) : matricule + date d'entrée.",
+        "Ligne de tâche : matricule + date d'entrée + code motif."
+      ],
+      "from": 977, "to": 1046,
+      "after": {
+        "988": [
+          "oExcel..Colonne[6].Largeur =120",
+          "oExcel..Colonne[7].Largeur =100",
+          "oExcel..Colonne[8].Largeur =100",
+          "//En-têtes des nouvelles colonnes (ligne 1, vide jusqu'ici)",
+          "oXlsCellule = oExcel[1,6]",
+          "oXlsCellule.Valeur = \"Matricule\"",
+          "oExcel[1,6] = oXlsCellule",
+          "oXlsCellule = oExcel[1,7]",
+          "oXlsCellule.Valeur = \"Date d'entrée\"",
+          "oExcel[1,7] = oXlsCellule",
+          "oXlsCellule = oExcel[1,8]",
+          "oXlsCellule.Valeur = \"Code motif\"",
+          "oExcel[1,8] = oXlsCellule"
+        ],
+        "1006": [
+          "\t\t\t\t//Matricule",
+          "\t\t\t\toXlsCellule = oExcel[ilgCourante+1,6]",
+          "\t\t\t\toXlsCellule.Valeur = TBLH_PLANNING[i].COL_MATRICULE",
+          "\t\t\t\toExcel[ilgCourante+1,6] = oXlsCellule",
+          "\t\t\t\t//Date d'entrée",
+          "\t\t\t\toXlsCellule = oExcel[ilgCourante+1,7]",
+          "\t\t\t\toXlsCellule.Valeur = TBLH_PLANNING[i].COL_DATE_ENTREE..ValeurAffichée",
+          "\t\t\t\toExcel[ilgCourante+1,7] = oXlsCellule"
+        ],
+        "1024": [
+          "\t\t\t\t//Matricule",
+          "\t\t\t\toXlsCellule = oExcel[ilgCourante+1,6]",
+          "\t\t\t\toXlsCellule.Valeur = TBLH_PLANNING[i].COL_MATRICULE",
+          "\t\t\t\toExcel[ilgCourante+1,6] = oXlsCellule",
+          "\t\t\t\t//Date d'entrée",
+          "\t\t\t\toXlsCellule = oExcel[ilgCourante+1,7]",
+          "\t\t\t\toXlsCellule.Valeur = TBLH_PLANNING[i].COL_DATE_ENTREE..ValeurAffichée",
+          "\t\t\t\toExcel[ilgCourante+1,7] = oXlsCellule",
+          "\t\t\t\t//Code motif",
+          "\t\t\t\toXlsCellule = oExcel[ilgCourante+1,8]",
+          "\t\t\t\toXlsCellule.Valeur = TBLH_PLANNING[i].COL_MOTIF_CODE",
+          "\t\t\t\toExcel[ilgCourante+1,8] = oXlsCellule"
+        ],
+        "1034": [
+          "\t\t\t\t\t//Matricule",
+          "\t\t\t\t\toXlsCellule = oExcel[ilgCourante+1,6]",
+          "\t\t\t\t\toXlsCellule.Valeur = TBLH_PLANNING[i].COL_MATRICULE",
+          "\t\t\t\t\toExcel[ilgCourante+1,6] = oXlsCellule",
+          "\t\t\t\t\t//Date d'entrée",
+          "\t\t\t\t\toXlsCellule = oExcel[ilgCourante+1,7]",
+          "\t\t\t\t\toXlsCellule.Valeur = TBLH_PLANNING[i].COL_DATE_ENTREE..ValeurAffichée",
+          "\t\t\t\t\toExcel[ilgCourante+1,7] = oXlsCellule"
+        ]
+      }
+    },
+    {
+      "titre": "Tester",
+      "liste": [
+        "Choisir un dossier de paie, Rechercher : Matricule et Date d'entrée = fiche collaborateur (onglet Autres info.).",
+        "Code motif renseigné sur chaque ligne de tâche.",
+        "Collaborateur sans date d'entrée : cellule vide, pas 00/00/0000.",
+        "Exporter sous Excel : en-têtes en ligne 1, colonnes 6 à 8 remplies.",
+        "Le bouton Exporter vers iPaie fonctionne toujours."
+      ]
+    }
+  ]
+}

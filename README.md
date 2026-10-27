@@ -27,10 +27,14 @@ Claude Code lit les skills de `~/.claude/skills/` dans **tous les projets**, don
 | `bug-en-bref` | Explication brève et scannable d'un bug : problème + conséquences |
 | `comprendre` | Mentor socratique pour comprendre un concept, en 3 niveaux (express, guidé, approfondi) |
 | `comment-code` | Commentaires JSDoc structurés |
+| `compte-rendu` | Compte rendu d'analyse concis et présentable (résumé, preuves, correctifs, plan de test), publié en page |
+| `conventions-acd` | Conventions de l'entreprise ACD (commentaires d'archivage TFS…), à enrichir |
 | `deployer-dll-proxy-windev` | Compiler le proxy et remplacer les DLL de `DllDotNet` pour tester une modif C# dans WinDev |
 | `doc-par-couches` | Doc de projet par niveaux de zoom : vue d'ensemble des acteurs, puis une page par acteur (divulgation progressive, C4) |
-| `dev-o-top` | Posture dev senior rigoureux (« tu es un dev o top ») |
+| `dev-o-top` | Posture dev senior rigoureux, toutes technos : aucune modif sans accord, simplicité, changements chirurgicaux (aussi via « tu es un dev o top ») |
+| `expliquer-comportement` | Explique un comportement observé à l'écran par couches (couche 1 surface par défaut, code sur demande) |
 | `explorer-figma` | Pistes d'interface et parcours utilisateurs maquettés dans Figma avant de coder, lecture des commentaires |
 | `nextjs-senior-dev` | Prise de contexte d'un projet Next.js |
 | `tac-au-tac` | Discussion concise : une question ou une proposition par message |
-| `windev` | Source de vérité WinDev (conversion texte sur `N:`), lecture des `.wdw` convertis, livrable à coller dans l'éditeur |
+| `windev` | Skill parent WinDev : source de vérité (conversion texte sur `N:`), lecture des `.wdw` convertis, renvoie vers ses sous-skills |
+| `windev-guide-modif` | Sous-skill de `windev` : livrable d'une modif en guide HTML (code complet, ajouts surlignés, copie en un clic) |

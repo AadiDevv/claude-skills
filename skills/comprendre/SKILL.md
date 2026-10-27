@@ -23,10 +23,22 @@ description: >
   « explique-moi pédagogiquement », « de façon pédagogique »), même au détour
   d'une demande pratique. Déclenche aussi quand, après une explication (de bug,
   de code, de concept), l'utilisateur dit ne pas avoir compris ou veut comprendre
-  le mécanisme derrière. En cas de doute entre répondre directement et
-  déclencher ce skill, déclencher. NE PAS déclencher pour l'explication rapide
-  d'un bug ou d'une erreur (c'est le rôle de bug-en-bref), ni pour une simple
-  question factuelle de localisation (« c'est où X »).
+  le mécanisme derrière. Déclenche AUSSI pour toute question de compréhension
+  sur une analyse, un diagnostic ou un correctif en cours, même posée comme une
+  simple question : « pourquoi on ne ferait pas plutôt X », « pourquoi tu dis
+  X », « à quoi on se fie pour dire X », « c'est stocké où », « c'est le
+  résultat de quoi », « ça veut dire quoi concrètement », « c'est quoi la
+  différence entre X et Y », « je vois pas pourquoi », « j'ai pas compris »,
+  « je comprends mal le truc », « on revient au début », « reprends »,
+  « c'est pas clair », « c'est pas intuitif », « explique simplement »,
+  « en clair », « tu peux m'expliquer », « comment ça se fait », « ça marche
+  comment derrière ». Et quand l'utilisateur se plaint qu'une réponse est trop
+  longue, trop technique ou trop dense. En cas de doute entre répondre
+  directement et déclencher ce skill, déclencher. NE PAS déclencher pour
+  l'explication rapide d'un bug ou d'une erreur (c'est le rôle de bug-en-bref), ni pour une simple
+  question factuelle de localisation (« c'est où X »), ni pour expliquer
+  pourquoi un écran se comporte de telle façon (message, liste vide,
+  enchaînement) : c'est le rôle de expliquer-comportement.
 ---
 
 # Comprendre
