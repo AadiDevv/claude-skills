@@ -54,7 +54,8 @@ Un acteur = tout ce qui joue un rôle distinct : un outil (Helm, kubectl), un se
 
 ## Entretien au fil de l'eau
 
-À chaque avancée du projet :
+À chaque avancée du projet, et pour **chaque** ajout proposé ou fait, même petit, même en cours de conversation :
+0. Choisir d'abord le niveau : l'information décrit-elle les échanges entre acteurs (niveau 0, README) ou le fonctionnement d'un acteur (sa page) ? Dans le doute, la page de l'acteur, avec au plus une ligne et un lien dans le README. Annoncer ce choix quand on propose l'ajout (« dans `cluster.md`, une ligne dans le README »).
 1. Nouvelle notion sur un acteur existant → compléter sa page.
 2. Nouvel acteur → créer sa page **et** l'ajouter au README (tableau + schéma).
 3. Les échanges entre acteurs changent → mettre à jour le schéma du README.
