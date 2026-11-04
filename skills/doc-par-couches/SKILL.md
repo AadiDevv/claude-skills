@@ -9,8 +9,10 @@ description: >
   ou un nouveau composant apparaît et mérite d'être documenté, quand on
   ajoute ou met à jour un schéma d'architecture, et quand l'utilisateur dit
   « vue d'ensemble », « vision globale », « je reviens sur le projet »,
-  « remets-moi dans le contexte », « documente ça », « ajoute-le à la doc »,
-  « doc par couches ». NE PAS déclencher pour commenter du code (c'est
+  « remets-moi dans le contexte », « explique-moi par couches », « par niveau
+  de zoom », « par couche de zoom », « dézoome », « zoome sur X »,
+  « documente ça », « ajoute-le à la doc », « doc par couches ». Formulations
+  approximatives acceptées : l'idée de zoom ou de couches suffit. NE PAS déclencher pour commenter du code (c'est
   comment-code) ni pour expliquer un concept en direct (c'est comprendre).
 ---
 
@@ -63,3 +65,5 @@ Si la doc d'un projet existe déjà sans couches, proposer la réorganisation (f
 ## Reprise de projet
 
 Quand l'utilisateur revient sur un projet ou demande le contexte : lire le README de la doc d'abord, résumer à partir de lui, puis n'ouvrir que la page de l'acteur concerné par la tâche.
+
+À l'oral, même logique : répondre d'abord au niveau 0 (les acteurs et leurs échanges), puis proposer de zoomer sur un acteur. Ne descendre d'un niveau que sur demande.
