@@ -11,7 +11,8 @@ description: >
   « vue d'ensemble », « vision globale », « je reviens sur le projet »,
   « remets-moi dans le contexte », « explique-moi par couches », « par niveau
   de zoom », « par couche de zoom », « dézoome », « zoome sur X »,
-  « documente ça », « ajoute-le à la doc », « doc par couches ». Formulations
+  « documente ça », « ajoute-le à la doc », « doc par couches », « note de
+  compréhension », « garde mon raisonnement ». Formulations
   approximatives acceptées : l'idée de zoom ou de couches suffit. NE PAS déclencher pour commenter du code (c'est
   comment-code) ni pour expliquer un concept en direct (c'est comprendre).
 ---
@@ -30,7 +31,8 @@ Deux références derrière cette méthode :
 doc/
 ├── README.md        ← niveau 0 : vue d'ensemble
 ├── <acteur>.md      ← niveau 1 : une page par acteur, outil ou brique
-└── …
+└── notes/           ← notes de compréhension, une par question
+    └── <question>.md
 ```
 
 **`README.md` (niveau 0)** contient seulement :
@@ -42,6 +44,29 @@ doc/
 **`<acteur>.md` (niveau 1)** : ce qu'est l'acteur, ses concepts, ses commandes, ses pièges, et un schéma plus zoomé si utile. Lien retour vers le README en tête de page.
 
 Un acteur = tout ce qui joue un rôle distinct : un outil (Helm, kubectl), un service (API server, BDD), une brique du code (front, API), un service externe.
+
+## Notes de compréhension (les panneaux au bord de la route)
+
+La doc par couches est la route principale. Les notes de compréhension sont des panneaux à côté, à la manière du **Zettelkasten** : une note = une question que l'utilisateur s'est posée, pour retrouver son raisonnement en trois minutes quand la question revient.
+
+- Emplacement : `doc/notes/<question-en-slug>.md`.
+- Titre : la question telle que l'utilisateur la reposerait (« Pourquoi plusieurs releases d'un même chart ? »).
+- Trois rubriques, courtes : **Ce que je croyais** / **Ce qui est vrai** / **Exemple**.
+- Lien retour vers la page de l'acteur en tête ; la page de l'acteur liste ses notes dans une section « Notes de compréhension ». Rien dans le README.
+- Créer une note quand une incompréhension a été levée en conversation (le « ce que je croyais » vient de ses mots à lui). Proposer la note en une ligne, l'écrire après validation.
+
+## Flags d'usage (repris de Diátaxis)
+
+Chaque page et chaque section qui change d'usage porte un flag en tête :
+
+| Flag | Usage |
+|---|---|
+| 🎓 Apprendre | Exercice guidé, pas à pas |
+| 🛠️ Faire | Recette pour une tâche précise |
+| 📖 Consulter | Aide-mémoire, tableaux de référence |
+| 💡 Comprendre | Le pourquoi, les notes de compréhension |
+
+Ne pas mélanger deux usages dans une même section : la découper.
 
 ## Règles
 
