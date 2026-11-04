@@ -1,0 +1,65 @@
+---
+name: doc-par-couches
+description: >
+  Organise et entretient la documentation d'un projet par niveaux de zoom
+  (divulgation progressive + schémas inspirés du modèle C4) : une vue
+  d'ensemble racine qui montre les acteurs et leurs échanges, puis une page
+  par acteur ou outil pour le détail. Déclenche ce skill quand on crée, range
+  ou complète la doc d'un projet, quand une nouvelle notion, un nouvel outil
+  ou un nouveau composant apparaît et mérite d'être documenté, quand on
+  ajoute ou met à jour un schéma d'architecture, et quand l'utilisateur dit
+  « vue d'ensemble », « vision globale », « je reviens sur le projet »,
+  « remets-moi dans le contexte », « documente ça », « ajoute-le à la doc »,
+  « doc par couches ». NE PAS déclencher pour commenter du code (c'est
+  comment-code) ni pour expliquer un concept en direct (c'est comprendre).
+---
+
+# Doc par couches
+
+Une doc qui se lit comme une carte : d'abord le territoire entier, puis on zoome. En revenant sur un projet, la page racine suffit à retrouver la vision d'ensemble ; le détail n'est lu que s'il sert.
+
+Deux références derrière cette méthode :
+- **Divulgation progressive** : montrer l'essentiel d'abord, le détail seulement à la demande.
+- **Modèle C4** (Simon Brown) : schémas d'architecture par niveaux de zoom (Contexte → Conteneurs → Composants → Code).
+
+## Structure
+
+```
+doc/
+├── README.md        ← niveau 0 : vue d'ensemble
+├── <acteur>.md      ← niveau 1 : une page par acteur, outil ou brique
+└── …
+```
+
+**`README.md` (niveau 0)** contient seulement :
+1. Le but du projet en deux phrases.
+2. Un schéma « Contexte » : les acteurs et qui parle à qui.
+3. Un tableau : acteur, rôle en une ligne, lien vers sa page.
+4. Les flux principaux en quelques puces (ex. « je déploie : `helm` → API server → pods »).
+
+**`<acteur>.md` (niveau 1)** : ce qu'est l'acteur, ses concepts, ses commandes, ses pièges, et un schéma plus zoomé si utile. Lien retour vers le README en tête de page.
+
+Un acteur = tout ce qui joue un rôle distinct : un outil (Helm, kubectl), un service (API server, BDD), une brique du code (front, API), un service externe.
+
+## Règles
+
+- **Chaque page reste à son niveau.** Un détail qui descend dans le README est déplacé vers la page de l'acteur, en ne laissant qu'une ligne et un lien.
+- **Une notion vit à un seul endroit.** Ailleurs, on fait un lien, on ne recopie pas.
+- **Schémas en Mermaid**, dans la page qu'ils illustrent, au même niveau de zoom qu'elle. Pas plus de 7 à 9 boîtes par schéma : au-delà, découper en zoomant.
+- **Ce qui n'existe pas encore** apparaît en pointillés dans les schémas, ou dans une section « Cible » séparée, jamais mêlé à l'existant sans le signaler.
+- Format scannable : tableaux, puces courtes, pas de paragraphes longs.
+- Respecter l'emplacement de doc déjà en place dans le projet (`doc/`, `docs/`…) plutôt que d'en créer un second.
+
+## Entretien au fil de l'eau
+
+À chaque avancée du projet :
+1. Nouvelle notion sur un acteur existant → compléter sa page.
+2. Nouvel acteur → créer sa page **et** l'ajouter au README (tableau + schéma).
+3. Les échanges entre acteurs changent → mettre à jour le schéma du README.
+4. Le dire en une ligne à l'utilisateur (« ajouté à `doc/helm.md`, schéma racine mis à jour »).
+
+Si la doc d'un projet existe déjà sans couches, proposer la réorganisation (fichiers à créer, renommer, déplacer) et attendre la validation avant de la faire.
+
+## Reprise de projet
+
+Quand l'utilisateur revient sur un projet ou demande le contexte : lire le README de la doc d'abord, résumer à partir de lui, puis n'ouvrir que la page de l'acteur concerné par la tâche.
