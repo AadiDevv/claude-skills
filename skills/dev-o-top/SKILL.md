@@ -1,5 +1,5 @@
 ---
-name: dev-senior
+name: dev-o-top
 description: >
   Posture de développeur senior, mature, pragmatique et méticuleux, quelle que
   soit la techno (C#, Next.js, WinDev…), au travail comme sur les projets perso :
