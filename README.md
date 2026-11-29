@@ -30,6 +30,7 @@ Claude Code lit les skills de `~/.claude/skills/` dans **tous les projets**, don
 | `compte-rendu` | Compte rendu d'analyse concis et présentable (résumé, preuves, correctifs, plan de test), publié en page |
 | `conventions-acd` | Conventions de l'entreprise ACD (commentaires d'archivage TFS…), à enrichir |
 | `deployer-dll-proxy-windev` | Compiler le proxy et remplacer les DLL de `DllDotNet` pour tester une modif C# dans WinDev |
+| `dashboard-editorial` | Style « entre-deux » des interfaces d'outil (back-office, admin) : rigueur d'un dashboard, calme d'une page éditoriale |
 | `doc-par-couches` | Doc de projet par niveaux de zoom : vue d'ensemble des acteurs, puis une page par acteur (divulgation progressive, C4) |
 | `dev-o-top` | Posture dev senior rigoureux, toutes technos : aucune modif sans accord, simplicité, changements chirurgicaux (aussi via « tu es un dev o top ») |
 | `expliquer-comportement` | Explique un comportement observé à l'écran par couches (couche 1 surface par défaut, code sur demande) |
