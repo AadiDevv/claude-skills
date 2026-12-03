@@ -39,10 +39,11 @@ Une vision décrite par l'utilisateur n'est pas un feu vert pour coder. Le feu v
 ## 2. Avant de dessiner
 
 1. **Charger le skill Figma `figma-use`** (obligatoire avant tout `use_figma`) : par le plugin s'il existe, sinon `get_figma_skill` avec `skill://figma/figma-use/SKILL.md`, et `figma-generate-design` pour des écrans complets.
-2. **Charger `anti-ui-ia`** : les maquettes sont de l'interface, les mêmes interdits s'appliquent (pas de boîte dans la boîte, pas de card par défaut, pas de sélection en vert clair à gros radius, icônes à côté des libellés d'action).
-3. **Lire la DA du projet** (`globals.css`, `DA.md` ou équivalent) et la mémoire : le projet a peut-être déjà un fichier Figma. Si oui, ajouter une page dedans plutôt que créer un fichier.
-4. **Récupérer le vrai contenu** : vrais titres, vraies durées, vrais textes arabes, vraies listes, pris dans la base ou les pages en cours. Jamais de lorem ipsum ni de chiffres inventés. Si une donnée manque, emprunter un vrai exemple ailleurs et **l'écrire sur la maquette** (« références reprises de la fiche 958 »).
-5. Nouveau fichier : `whoami` pour le `planKey`, puis `create_new_file`. Nom : « Client · Rubrique · Sujet ».
+2. **Charger `sections-media`** : chaque piste part d'un média porteur, pas du texte.
+3. **Charger `anti-ui-ia`** : les maquettes sont de l'interface, les mêmes interdits s'appliquent (pas de boîte dans la boîte, pas de card par défaut, pas de sélection en vert clair à gros radius, icônes à côté des libellés d'action).
+4. **Lire la DA du projet** (`globals.css`, `DA.md` ou équivalent) et la mémoire : le projet a peut-être déjà un fichier Figma. Si oui, ajouter une page dedans plutôt que créer un fichier.
+5. **Récupérer le vrai contenu** : vrais titres, vraies durées, vrais textes arabes, vraies listes, pris dans la base ou les pages en cours. Jamais de lorem ipsum ni de chiffres inventés. Si une donnée manque, emprunter un vrai exemple ailleurs et **l'écrire sur la maquette** (« références reprises de la fiche 958 »).
+6. Nouveau fichier : `whoami` pour le `planKey`, puis `create_new_file`. Nom : « Client · Rubrique · Sujet ».
 
 ## 3. Structure du fichier
 

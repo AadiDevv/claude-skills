@@ -61,6 +61,7 @@ Test : si on peut deviner ton choix à partir du secteur seul, ou du secteur + c
 - **Bordure gauche ou droite colorée** sur encadrés, citations, alertes.
 - **Bordure sur chaque ligne d'une liste** par réflexe, sur une liste simple (une information par ligne, que l'espacement suffit à séparer). → Un filet fin entre les lignes reste adapté à un **tableau** : plusieurs colonnes à lire en face l'une de l'autre (lexique translittération · arabe · sens, horaires, comparatifs). Le filet guide alors l'œil le long de la ligne.
 - **Étiquettes d'étapes génériques** (« Étape 1 », « Phase 01 »). → Le contenu de l'étape est le label.
+- **Numéros 1, 2, 3, 4 comme marqueurs d'étapes.** → Un marqueur qui illustre la progression : un objet qui grandit (graine puis arbre), le livrable qui se précise, un rail qui se remplit, une vignette du résultat de l'étape. Variantes à puiser dans la bibliothèque de composants, et à y ajouter.
 - **Même espacement vertical pour toutes les sections.**
 
 ## Décor
