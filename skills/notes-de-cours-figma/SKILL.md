@@ -24,6 +24,8 @@ Le style est un **calque posé sur son tableau**, pas un gabarit qui le remplace
 - **Pas de format A4** : la largeur est illimitée. Un cadre de chapitre fait la largeur qu'exige sa structure (2200 px n'est qu'un minimum).
 - Le gabarit linéaire « slide au centre, notes à gauche et à droite, sections les unes sous les autres » ne vaut que pour un chapitre que l'utilisateur a lui-même disposé en colonne (comme le chapitre I).
 - **Chapitre par chapitre** : livrer un chapitre, attendre son retour, puis le suivant. Ne pas enchaîner tout le cours d'une traite.
+- **Respecter la base, pas la copier au pixel** : sa structure (frères côte à côte, enfants en dessous) est fixe, mais on peut et on doit peaufiner les placements (resserrer, aligner, passer un bloc à la verticale ou à l'horizontale si ça lit mieux). Ne laisser aucune zone « telle quelle » par prudence.
+- **Titres vus de loin** : titres de chapitre en Extra Bold 128 (choix de l'utilisateur). Au-dessus des chapitres, une frise dorée (`#B5894B`, capsules aux textes blancs en capitales 120) donne le fil du cours (ex. avant / pendant / après le contrat), dans une autre couleur que les titres.
 - **Analyse obligatoire avant chaque chapitre** (« c'est le style qui se calque sur le chapitre, pas le chapitre qui se moule dans le style ») : relever positions, rangées, colonnes, zones colorées et flèches de l'original ; écrire en quelques lignes la philosophie de placement (qui est frère de qui, qui découle de qui) ; puis seulement construire. Chaque chapitre est différent : jamais de gabarit copié d'un chapitre à l'autre.
 
 ## Règles de fond (non négociables)
@@ -48,6 +50,17 @@ Fichier de référence : Figma `wKOqyldXu1WdnLejOke18u`, page « E · Styles sca
 - **Couleurs des étiquettes et mots-clés** : madhab bleu nuit, autres savants violet `#7A3E9D`, Pourquoi ?/Comment ? vert `#2E7D6B`, jugements aux couleurs des slides (obligatoire `#C0612B`, préférable/conseillé `#A47A12`, autorisé `#2F7D32`, interdit `#C62828`), neutre `#4A5578`.
 
 **Nuancer quand la situation l'exige** (accord de l'utilisateur) : note d'une seule idée = pas d'étiquette ; étapes ordonnées = étiquettes « 1 », « 2 » ; liste longue = scinder en deux notes ; cas pratique (mas'ala) = étiquettes « Cas » / « Réponse ». Le principe ne bouge pas : l'œil trouve l'étiquette, lit la phrase-clé, le détail est optionnel.
+
+## Frise et délimitation des chapitres : 3 pistes à proposer
+
+Quand le cours a un fil (étapes, chronologie), poser une frise au-dessus des colonnes de chapitres et détacher chaque cadre de chapitre (sinon, de loin, le beige se fond dans le blanc de Figma). Toujours proposer les 3 pistes côte à côte, sur une page « Pistes frise et cadres », avec un aperçu réduit de la vraie page (export PNG des cadres, max 4096 px), puis laisser l'utilisateur choisir. Il peut aussi nommer directement « frise A, B ou C ».
+- **A · Capsules + cadres posés** : trait doré `#B5894B` (14 px) avec capsules dorées, texte blanc en capitales ; chapitres avec ombre portée marquée + filet sable `#D9C9AE`.
+- **B · Chevrons + bandeau de chapitre** : une flèche pleine par colonne (280 px de haut, `#C79B5C` / `#B5894B` / `#9C743D`, texte blanc Extra Bold 130), sous-titre « Chapitre X » en `#8A6532` ; chaque cadre de chapitre a un contour `#C9CCDD` de 6 px et un bandeau bleu nuit `#1F2A6B` de 48 px en haut.
+- **C · Étapes numérotées + couloirs** : ronds dorés 1-2-3 sur un trait, libellé doré foncé à côté ; chaque étape a un grand fond teinté (`#F4ECDF` / `#EEE3D0`) qui englobe ses chapitres, détachés par une ombre douce.
+
+Les pistes se combinent : pour le cours fiqh du mariage (2026-12-11), choix final = capsules de A + bandeau et contour de chapitre de B.
+
+Toujours ajouter une page « Lisez-moi » en tête du fichier : rôle de chaque page, comment lire la page de révision (frise, côte à côte / en dessous, fonds colorés, notes, flèches, cadres « À vérifier »), code couleur.
 
 ## Déroulé (d'une traite)
 
