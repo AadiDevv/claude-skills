@@ -58,7 +58,7 @@ Quand le cours a un fil (étapes, chronologie), poser une frise au-dessus des co
 - **B · Chevrons + bandeau de chapitre** : une flèche pleine par colonne (280 px de haut, `#C79B5C` / `#B5894B` / `#9C743D`, texte blanc Extra Bold 130), sous-titre « Chapitre X » en `#8A6532` ; chaque cadre de chapitre a un contour `#C9CCDD` de 6 px et un bandeau bleu nuit `#1F2A6B` de 48 px en haut.
 - **C · Étapes numérotées + couloirs** : ronds dorés 1-2-3 sur un trait, libellé doré foncé à côté ; chaque étape a un grand fond teinté (`#F4ECDF` / `#EEE3D0`) qui englobe ses chapitres, détachés par une ombre douce.
 
-Les pistes se combinent : pour le cours fiqh du mariage (2026-12-11), choix final = capsules de A + bandeau et contour de chapitre de B.
+Les pistes se combinent : pour le cours fiqh du mariage (2026-12-11), choix final = capsules de A + bandeau et contour de chapitre de B + ombre portée de A sur les cadres (DROP_SHADOW y 20, flou 70, brun 28 %).
 
 Toujours ajouter une page « Lisez-moi » en tête du fichier : rôle de chaque page, comment lire la page de révision (frise, côte à côte / en dessous, fonds colorés, notes, flèches, cadres « À vérifier »), code couleur.
 
