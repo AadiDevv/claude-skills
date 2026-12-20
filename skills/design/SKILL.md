@@ -31,6 +31,7 @@ Point de départ, à compléter ou croiser autrement si le cas le demande :
 | Interface d'outil : back-office, admin, tableau de bord | `dashboard-editorial` + `anti-ui-ia` ; `sections-media` seulement pour l'illustration d'un écran |
 | Revue visuelle (« ça fait IA », « c'est lambda ») | `anti-ui-ia`, puis `sections-media` si c'est trop texte |
 | Coder une section validée | la bibliothèque d'abord, puis `anti-ui-ia` ; `nextjs-senior-dev` pour un projet Next.js |
+| Fond, profondeur, matière d'une section (voile, dégradé, bruit) | `matiere` |
 | Trancher une décision avec l'utilisateur | `tac-au-tac` |
 
 ## 3. Enrichir la bibliothèque
