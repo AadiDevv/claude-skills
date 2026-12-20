@@ -46,7 +46,7 @@ Une à deux matières visibles par écran ; `octaves` ≤ 4 sur grande surface ;
 
 ## Installer dans un site
 
-Suivre la section « Installer dans un site » du README de Matière (archive `npm pack` dans `vendor/`, `transpilePackages`, ligne Dockerfile). Jamais de lien `../matiere` : Turbopack et Docker ne le voient pas. Lire la doc Next du projet avant de toucher la config.
+Suivre la section « Installer dans un site » du README de Matière : `npm install` de l'archive GitHub d'un tag + `transpilePackages`. Jamais de lien `../matiere` : Turbopack et Docker ne le voient pas. Lire la doc Next du projet avant de toucher la config. Une modif de la bibliothèque n'atteint un site qu'après un nouveau tag (procédure dans le README).
 
 ## Enrichir (obligatoire)
 
