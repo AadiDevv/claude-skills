@@ -39,6 +39,7 @@ Claude Code lit les skills de `~/.claude/skills/` dans **tous les projets**, don
 | `sections-media` | Conception content-driven : chaque section part d'un média porteur ; palette média par projet |
 | `nextjs-senior-dev` | Prise de contexte d'un projet Next.js |
 | `notes-de-cours-figma` | Refonte d'un tableau Figma de notes de cours en fiche scannable (style « deux colonnes »), calquée sur la disposition de l'utilisateur, chapitre par chapitre |
+| `conformite-legale-site` | Obligations légales d'un site en France : checklist par type de site, questions au client, gabarits (mentions, confidentialité, CGV, accessibilité, formulaires), intégration Next + Payload |
 | `tac-au-tac` | Discussion concise : une question ou une proposition par message |
 | `windev` | Skill parent WinDev : source de vérité (conversion texte sur `N:`), lecture des `.wdw` convertis, renvoie vers ses sous-skills |
 | `windev-guide-modif` | Sous-skill de `windev` : livrable d'une modif en guide HTML (code complet, ajouts surlignés, copie en un clic) |

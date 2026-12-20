@@ -17,7 +17,7 @@ Bibliothèque perso : `~/Documents/matiere`. Lire son `README.md`, puis `docs/re
 
 ## Le modèle
 
-Une **recette** = forme (voile) + dégradé + matière de bruit facultative. Même format pour le composant `<Voile>`, la planche d'aperçu et les échanges avec l'utilisateur. Quand l'utilisateur colle une recette JSON, c'est ce format.
+Une **recette** = forme (voile) + dégradé + matière(s) de bruit + bord déchiré + **un** mouvement, tout facultatif sauf forme et dégradé. Les **ambiances** (`nuages`, `pluie`, `nuit`, `givre`) sont des recettes complètes : `<Voile ambiance="pluie" degrade={tokens de la DA} />`. Même format pour le composant `<Voile>`, la planche d'aperçu et les échanges avec l'utilisateur. Quand l'utilisateur colle une recette JSON, c'est ce format.
 
 ## Démarche autonome
 
@@ -31,18 +31,30 @@ L'utilisateur veut des propositions qu'il n'aurait pas faites lui-même, sans pa
 6. **Intégrer** dans le site, avec `<Voile {...recette} className="…" />`, puis vérifier dans la vraie page.
 7. **Montrer** à l'utilisateur la recette retenue (JSON) : il peut l'ajuster sur le banc d'essai et la renvoyer.
 
+## Mouvement
+
+Détails : `docs/mouvement.md`. Un seul champ, `mouvement: { type, … }` :
+- `derive` (nuages lents ≥ 60 s ; pluie ~1.5 s vers le bas, `couches: 2`) et `scintille` (étoiles) : CSS pur, gratuits, même en grand fond.
+- `bord` (éclats validés par l'utilisateur, aimant, érosion) et `pousse` (givre) : JavaScript, surface moyenne seulement.
+- Déclencheur selon l'intention : `apparition` pour une entrée en scène, `defilement` pour accompagner la lecture, `survol` / `clic` sur une carte (le voile doit être enfant direct de l'élément qui réagit).
+- Partir d'une ambiance quand elle colle, en remplaçant `degrade` par les tokens de la DA.
+- `reflet` (bande de lumière, CSS) se combine à tout mouvement : pour une surface qui doit paraître lisse ou vitrée (givre, satin, verre), pas partout.
+- Une seule animation JavaScript visible à la fois ; le mouvement doit servir le propos, pas décorer.
+- Vérifier avec `npm run demo` ; pièges du navigateur intégré dans `docs/verifier.md`.
+
 ## Règles de goût
 
 - Une matière forte par écran. Les autres voiles en dégradé seul ou en `grain`.
 - Le voile ne passe jamais franc sous un paragraphe : à cheval sur un bord, derrière un visuel, ou très bas en opacité.
 - Couper par le bord de la section donne de la profondeur ; une forme entière au milieu fait clip-art.
-- Stripes / Soie brillent sur les formes inclinées. Cloud sur les grands fonds masqués en fondu.
+- Stripes / Soie / Satin brillent sur les formes inclinées. Cloud, Aurore, Étoiles sur les grands fonds masqués en fondu.
+- 17 matières : ne pas toujours revenir à Stripes/Cloud. Topographie et Givre (densité négative) pour un sujet data/terrain/froid ; Encre et Béton pour un ton éditorial ou sobre ; Velours pour du chaud et profond.
 - Le dégradé seul est souvent suffisant : le tester avant d'ajouter une matière.
 - Respecter `anti-ui-ia` : pas de dégradé décoratif gratuit ; le voile doit servir un contenu.
 
 ## Performance
 
-Une à deux matières visibles par écran ; `octaves` ≤ 4 sur grande surface ; ne pas animer les réglages du bruit sur une grande zone. Détails : `docs/performance.md`.
+Une à deux matières visibles par écran ; `octaves` ≤ 4 sur grande surface ; ne pas animer les réglages du bruit sur une grande zone (la dérive, elle, est gratuite). Détails : `docs/performance.md`.
 
 ## Installer dans un site
 

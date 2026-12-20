@@ -67,7 +67,6 @@ Test : si on peut deviner ton choix à partir du secteur seul, ou du secteur + c
 ## Décor
 
 - **Dégradés décoratifs :** fond, bouton, texte.
-- **Verre dépoli** (`backdrop-blur`).
 - **Fausse interface construite en divs** (faux dashboard, fausse liste, faux terminal). → Vraie image ou rien.
 - **Illustrations SVG « dessinées à la main », textures de papier, fonds rayés.** → Vraie image ou rien.
 - **Pills ou labels posés sur les images**, légendes photo pompeuses.
