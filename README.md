@@ -37,6 +37,7 @@ Claude Code lit les skills de `~/.claude/skills/` dans **tous les projets**, don
 | `expliquer-comportement` | Explique un comportement observé à l'écran par couches (couche 1 surface par défaut, code sur demande) |
 | `explorer-figma` | Pistes d'interface et parcours utilisateurs maquettés dans Figma avant de coder, lecture des commentaires |
 | `sections-media` | Conception content-driven : chaque section part d'un média porteur ; palette média par projet |
+| `mode-pilote` | Gros chantier mené depuis une session principale : spec commune, sessions parallèles par vagues, vérification et assemblage (orchestrateur / exécutants) |
 | `nextjs-senior-dev` | Prise de contexte d'un projet Next.js |
 | `notes-de-cours-figma` | Refonte d'un tableau Figma de notes de cours en fiche scannable (style « deux colonnes »), calquée sur la disposition de l'utilisateur, chapitre par chapitre |
 | `conformite-legale-site` | Obligations légales d'un site en France : checklist par type de site, questions au client, gabarits (mentions, confidentialité, CGV, accessibilité, formulaires), intégration Next + Payload |
