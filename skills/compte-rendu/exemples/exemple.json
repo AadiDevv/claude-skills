@@ -1,0 +1,41 @@
+{
+  "titre": "Pourquoi la remise fidélité n'apparaît pas sur la commande",
+  "titreOnglet": "Remise fidélité",
+  "contexte": "Compte rendu d'analyse : aucun code modifié",
+  "racine": ".",
+  "resume": "le taux de remise n'est pas écrit dans le code. Il vient du paramètre <b>REMISE / FIDELITE</b>, qui vaut 0 en base.",
+  "etapes": [
+    {
+      "titre": "D'où vient chaque montant",
+      "tableau": {
+        "entetes": ["Montant", "D'où il vient"],
+        "lignes": [
+          ["Total des lignes", "Prix × quantité de chaque ligne"],
+          ["Remise", "En base : paramètre <b>REMISE / FIDELITE</b>"]
+        ]
+      }
+    },
+    {
+      "titre": "La remise est calculée ici",
+      "liste": ["Elle ne s'applique qu'aux clients fidèles.", "Avec un taux à 0, le total ne change pas et <b>aucune erreur</b> ne s'affiche."],
+      "code": {
+        "fichier": "exemple-source.cs",
+        "de": "public decimal CalculerTotal",
+        "a": "return total;",
+        "cles": ["parametres.Lire(\"REMISE\", \"FIDELITE\")"]
+      }
+    },
+    {
+      "titre": "Vérifier en base",
+      "code": { "texte": ["SELECT * FROM PARAMETRE", "WHERE SECTION = 'REMISE' AND ENTREE = 'FIDELITE';"] },
+      "tableau": {
+        "entetes": ["Résultat", "Ce que ça veut dire"],
+        "lignes": [
+          ["<code>0</code>", "Explication confirmée : c'est le paramètre qui est à revoir"],
+          ["Autre valeur", "La cause est ailleurs, reprendre l'analyse"]
+        ]
+      },
+      "alerte": "Ce paramètre s'applique à toutes les commandes : ne pas le modifier sans vérifier."
+    }
+  ]
+}

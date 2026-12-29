@@ -1,21 +1,86 @@
 ---
 name: compte-rendu
 description: >
-  Rédige un compte rendu d'analyse technique concis et présentable (à un
-  supérieur, une équipe, un client) : résumé en tableau, méthode de vérification,
-  une section par cause avec preuve et correctif, points secondaires, impact et
-  plan de test. Publié en page Artifact sobre, à partir du gabarit du skill.
+  Rédige un compte rendu technique scannable, en C#, WinDev ou autre. Par défaut :
+  une fiche HTML à étapes numérotées (résumé en une phrase, qui fait quoi, vrais
+  extraits de code avec les lignes importantes surlignées, vérification), générée
+  par le script du skill. Variante « rapport » pour présenter une analyse à un
+  supérieur ou à un client : causes, preuves, correctifs, plan de test.
   Déclenche ce skill dès que l'utilisateur demande un compte rendu, un rapport,
-  une synthèse ou un bilan d'analyse, de debug, d'incident ou de fiche :
-  « fais-moi un compte rendu », « compte-rendu », « CR », « rapport d'analyse »,
-  « synthèse pour mon chef », « je veux le montrer à mon supérieur »,
-  « résume l'analyse », « fais le bilan », « rédige le rapport du correctif ».
-  NE PAS déclencher pour expliquer un bug en deux lignes (skill bug-en-bref) ni
-  pour un cours sur un concept (skill comprendre), ni pour expliquer un
-  comportement observé à l'écran (skill expliquer-comportement).
+  une synthèse, un bilan ou une fiche d'explication : « fais-moi un compte rendu »,
+  « compte-rendu », « CR », « fiche qui explique », « petite fiche »,
+  « fiche explicative », « qu'est-ce qui fait quoi », « résume ce que tu m'as
+  expliqué », « rapport d'analyse », « synthèse pour mon chef », « je veux le
+  montrer à mon supérieur », « résume l'analyse », « fais le bilan »,
+  « rédige le rapport du correctif ».
+  NE PAS déclencher pour livrer du code WinDev à coller (skill windev-guide-modif),
+  expliquer un bug en deux lignes (skill bug-en-bref), donner un cours sur un
+  concept (skill comprendre), ni expliquer un comportement observé à l'écran
+  (skill expliquer-comportement).
 ---
 
 # Compte rendu
+
+Deux formats. Dans le doute, prendre la fiche.
+
+| Format | Quand |
+|---|---|
+| **Fiche** (par défaut) | Garder une trace d'une explication : d'où vient une valeur, qui appelle quoi, pourquoi ça se comporte ainsi |
+| **Rapport** | Présenter une analyse à un supérieur, une équipe ou un client, avec causes, preuves et correctifs |
+
+Pour les deux : ne garder que ce qui est **prouvé** (code lu, test exécuté, résultat observé). Une hypothèse est écrite comme telle, ou retirée. Ne rien modifier dans le code.
+
+# Format fiche
+
+La personne doit comprendre avec la phrase de résumé seule, puis descendre dans les étapes si elle veut le détail.
+
+## Contenu
+
+1. **Titre** : la question à laquelle la fiche répond (« D'où vient l'URL ouverte par l'application »). Dessous, une ligne de contexte, avec « aucun code à modifier » ou « aucun code modifié » si c'est le cas.
+2. **En résumé** : une ou deux phrases, réutilisables à l'oral.
+3. **Étape 1, la vue d'ensemble** : un tableau à deux colonnes (l'élément, d'où il vient ou ce qu'il fait), sans code.
+4. **Une étape par endroit du code**, dans l'ordre d'exécution. Le titre dit ce qui s'y passe (« Le CNX est lu ici »). Une ou deux puces, puis l'extrait.
+5. **Dernière étape, vérifier** : la requête, le test ou la manipulation, puis un tableau **résultat | ce que ça veut dire**.
+
+Viser 3 à 6 étapes. Phrases courtes, pas d'analogie, pas de conclusion qui répète le résumé. `alerte` : une seule par fiche si possible, pour le vrai piège.
+
+## Procédure
+
+1. Écrire la spec JSON dans le scratchpad, sur le modèle de [`exemples/exemple.json`](exemples/exemple.json).
+2. Générer :
+   ```bash
+   node "<dossier du skill>/scripts/generer-compte-rendu.js" <spec.json> <sortie.html>
+   ```
+   Sortie dans le dossier de travail de la session, nommée `Fiche_<sujet>.html`.
+3. **Relire les extraits dans le HTML** : chacun doit montrer la bonne méthode, et chaque ligne ► celle dont parle le texte.
+4. Livrer : le lien et la phrase de résumé. Ne pas recopier la fiche dans la réponse. Ne pas la publier en ligne sans demande : elle contient du code.
+
+## Spec
+
+| Champ | Rôle |
+|---|---|
+| `titre`, `resume`, `etapes` | Obligatoires |
+| `contexte`, `titreOnglet` | Facultatifs |
+| `racine` | Racine des sources, absolue ou relative à la spec |
+
+Chaque étape a un `titre`, puis au choix, affichés dans cet ordre : `texte`, `liste`, `code`, `tableau` (`entetes`, `lignes`), `alerte`. Ces champs acceptent du HTML simple (`<b>`, `<code>`) : y écrire `&lt;` et `&amp;` pour les caractères spéciaux.
+
+`code` est un objet, ou une liste d'objets :
+
+- `fichier`, `de`, `a` : l'extrait va de la ligne qui contient `de` à la première ligne suivante qui contient `a`. `de` doit être **unique** dans le fichier : prendre la signature complète de la méthode, sinon le script s'arrête.
+- `cles` : morceaux de texte des lignes à surligner. 1 à 4 par extrait, sinon plus rien ne ressort.
+- `affiche` : remplace « chemin, ligne N » au-dessus de l'extrait.
+- `texte` : à la place de `fichier`, pour une requête SQL ou un message d'erreur (une chaîne par ligne).
+
+Ne jamais recopier du code source dans la spec : le script le relit dans le vrai fichier.
+
+## Selon la techno
+
+- **C#, JS, etc.** : `fichier` relatif à `racine`. Le chemin et le numéro de ligne s'affichent tout seuls.
+- **WinDev** : extraire d'abord la procédure avec `wdtool` (skill `windev`) dans un fichier du scratchpad, et le donner en `fichier`. Toujours remplir `affiche` avec l'endroit où la trouver dans l'éditeur (« Classe <b>CLMetierISuite</b> › méthode <b>genereSessionCollab</b> ») : jamais de numéro de ligne d'un fichier exporté.
+- **Les deux ensemble** : une seule fiche, les étapes suivent l'exécution d'une techno à l'autre.
+
+# Format rapport
 
 Un compte rendu que l'utilisateur peut présenter et expliquer lui-même. Le juste milieu : assez détaillé pour convaincre, sans phrase qui ne porte pas d'information.
 

@@ -27,7 +27,7 @@ Claude Code lit les skills de `~/.claude/skills/` dans **tous les projets**, don
 | `bug-en-bref` | Explication brève et scannable d'un bug : problème + conséquences |
 | `comprendre` | Mentor socratique pour comprendre un concept, en 3 niveaux (express, guidé, approfondi) |
 | `comment-code` | Commentaires JSDoc structurés |
-| `compte-rendu` | Compte rendu d'analyse concis et présentable (résumé, preuves, correctifs, plan de test), publié en page |
+| `compte-rendu` | Compte rendu technique (C#, WinDev…) : fiche HTML à étapes avec vrais extraits surlignés par défaut, ou rapport d'analyse à présenter (causes, preuves, correctifs, plan de test) |
 | `conventions-acd` | Conventions de l'entreprise ACD (commentaires d'archivage TFS…), à enrichir |
 | `deployer-dll-proxy-windev` | Compiler le proxy et remplacer les DLL de `DllDotNet` pour tester une modif C# dans WinDev |
 | `design` | Chef d'orchestre des sessions design : situations → skills, bibliothèque de composants, inspirations |
