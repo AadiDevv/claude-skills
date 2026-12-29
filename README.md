@@ -40,6 +40,7 @@ Claude Code lit les skills de `~/.claude/skills/` dans **tous les projets**, don
 | `mode-pilote` | Gros chantier mené depuis une session principale : spec commune, sessions parallèles par vagues, vérification et assemblage (orchestrateur / exécutants) |
 | `nextjs-senior-dev` | Prise de contexte d'un projet Next.js |
 | `notes-de-cours-figma` | Refonte d'un tableau Figma de notes de cours en fiche scannable (style « deux colonnes »), calquée sur la disposition de l'utilisateur, chapitre par chapitre |
+| `recuperer-tfs` | Récupérer Alpha et Prod (C#) depuis TFS en ligne de commande, sans Visual Studio : commandes, simulation, erreurs connues |
 | `conformite-legale-site` | Obligations légales d'un site en France : checklist par type de site, questions au client, gabarits (mentions, confidentialité, CGV, accessibilité, formulaires), intégration Next + Payload |
 | `tac-au-tac` | Discussion concise : une question ou une proposition par message |
 | `windev` | Skill parent WinDev : source de vérité (conversion texte sur `N:`), lecture des `.wdw` convertis, renvoie vers ses sous-skills |
