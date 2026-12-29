@@ -1,7 +1,7 @@
 {
   "titre": "Pourquoi la remise fidélité n'apparaît pas sur la commande",
   "titreOnglet": "Remise fidélité",
-  "contexte": "Compte rendu d'analyse : aucun code modifié",
+  "contexte": "Compte rendu d'analyse : correction proposée, pas encore appliquée",
   "racine": ".",
   "resume": "le taux de remise n'est pas écrit dans le code. Il vient du paramètre <b>REMISE / FIDELITE</b>, qui vaut 0 en base.",
   "etapes": [
@@ -23,6 +23,19 @@
         "de": "public decimal CalculerTotal",
         "a": "return total;",
         "cles": ["parametres.Lire(\"REMISE\", \"FIDELITE\")"]
+      }
+    },
+    {
+      "titre": "Correction proposée",
+      "texte": "Signaler le taux à 0 au lieu de l'appliquer sans rien dire.",
+      "code": {
+        "fichier": "exemple-source.cs",
+        "de": "if (commande.Client.EstFidele)",
+        "a": "total -=",
+        "suppr": ["total -="],
+        "ajouts": [
+          { "apres": "total -=", "lignes": ["total -= total * LireTauxFidelite();"] }
+        ]
       }
     },
     {

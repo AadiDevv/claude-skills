@@ -31,16 +31,44 @@ function debut(lignes, repere, fichier) {
 }
 
 const retrait = l => l.match(/^[ \t]*/)[0].length;
-const nbExtraits = { extraits: 0, reperes: 0 };
+const nbExtraits = { extraits: 0, reperes: 0, ajouts: 0, suppr: 0 };
 
-function lignesCode(lignes, cles, nom) {
+const rangee = (classe, signe, l) =>
+  `<tr${classe ? ` class="${classe}"` : ''}><td class="m">${signe}</td><td><code>${esc(l) || ' '}</code></td></tr>`;
+
+// Ligne visée par un ajout ou une suppression : unique dans l'extrait.
+const ancre = (lignes, repere, nom) => debut(lignes, repere, `${nom} (extrait)`);
+
+function lignesCode(lignes, c, nom) {
+  const cles = c.cles || [];
+  const suppr = new Set((c.suppr || []).map(r => ancre(lignes, r, nom)));
+  const avant = {};
+  const apres = {};
+  for (const a of c.ajouts || []) {
+    if (!a.avant === !a.apres) throw new Error(`${nom} : un ajout demande « avant » ou « apres », pas les deux`);
+    const n = ancre(lignes, a.avant || a.apres, nom);
+    // Les lignes ajoutées prennent le retrait de la ligne visée.
+    const marge = lignes[n].slice(0, retrait(lignes[n]));
+    const cible = a.avant ? avant : apres;
+    (cible[n] ??= []).push(...[].concat(a.lignes).map(l => (l ? marge + l : l)));
+  }
+  const ajouter = tab => (tab || []).map(l => { nbExtraits.ajouts++; return rangee('add', '+', l); });
+
   const vues = new Set();
-  const html = lignes.map(l => {
+  const html = lignes.map((l, n) => {
     const trouvees = cles.filter(c => l.includes(c));
     trouvees.forEach(c => vues.add(c));
-    const cle = trouvees.length > 0;
-    if (cle) nbExtraits.reperes++;
-    return `<tr${cle ? ' class="cle"' : ''}><td class="m">${cle ? '►' : ''}</td><td><code>${esc(l) || ' '}</code></td></tr>`;
+    let ligne;
+    if (suppr.has(n)) {
+      nbExtraits.suppr++;
+      ligne = rangee('del', '−', l);
+    } else if (trouvees.length) {
+      nbExtraits.reperes++;
+      ligne = rangee('cle', '►', l);
+    } else {
+      ligne = rangee('', '', l);
+    }
+    return [...ajouter(avant[n]), ligne, ...ajouter(apres[n])].join('\n');
   }).join('\n');
   const absentes = cles.filter(c => !vues.has(c));
   if (absentes.length) throw new Error(`${nom} : ligne importante absente de l'extrait : ${absentes.join(' | ')}`);
@@ -49,9 +77,8 @@ function lignesCode(lignes, cles, nom) {
 
 function rendreCode(c) {
   nbExtraits.extraits++;
-  const cles = c.cles || [];
   // Texte libre (requête, message d'erreur) : pas de fichier source.
-  if (c.texte) return lignesCode([].concat(c.texte), cles, 'texte');
+  if (c.texte) return lignesCode([].concat(c.texte), c, 'texte');
 
   const lignes = lire(c.fichier);
   const a = debut(lignes, c.de, c.fichier);
@@ -61,7 +88,7 @@ function rendreCode(c) {
   const marge = Math.min(...extrait.filter(l => l.trim()).map(retrait));
   // `affiche` remplace le chemin et le numéro de ligne (WinDev : fenêtre, champ, événement).
   const source = c.affiche || `<code>${esc(c.fichier)}</code>, ligne ${a + 1}`;
-  return `<p class="ou">${source}</p>\n${lignesCode(extrait.map(l => l.slice(marge)), cles, c.fichier)}`;
+  return `<p class="ou">${source}</p>\n${lignesCode(extrait.map(l => l.slice(marge)), c, c.fichier)}`;
 }
 
 const rendreTableau = t => `<table class="cols"><thead><tr>${t.entetes.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>
@@ -81,13 +108,19 @@ for (const champ of ['titre', 'resume', 'etapes']) {
   if (!spec[champ]) throw new Error(`Champ « ${champ} » manquant dans la spec`);
 }
 const corps = spec.etapes.map(rendreEtape).join('\n');
+// La légende ne montre que les couleurs présentes dans la fiche.
+const legende = [
+  nbExtraits.reperes && '<span class="l-cle">► ligne importante à lire</span>',
+  nbExtraits.ajouts && '<span class="l-add">+ ligne à ajouter</span>',
+  nbExtraits.suppr && '<span class="l-del">− ligne à supprimer</span>',
+].filter(Boolean).join('');
 
 const html = `<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(spec.titreOnglet || spec.titre)}</title>
 <style>
-:root{--bg:#fbfbfa;--fg:#1d1d1b;--mute:#6b6b66;--line:#e4e3df;--code:#f3f2ef;--cle:#fff2c7;--clem:#8a6100}
-@media (prefers-color-scheme:dark){:root{--bg:#171716;--fg:#ececea;--mute:#9a9a94;--line:#2e2e2b;--code:#1f1f1d;--cle:#3a3112;--clem:#e8c25a}}
+:root{--bg:#fbfbfa;--fg:#1d1d1b;--mute:#6b6b66;--line:#e4e3df;--code:#f3f2ef;--cle:#fff2c7;--clem:#8a6100;--add:#dff3e1;--addm:#1f7a33;--del:#fbe1df;--delm:#a12a1f}
+@media (prefers-color-scheme:dark){:root{--bg:#171716;--fg:#ececea;--mute:#9a9a94;--line:#2e2e2b;--code:#1f1f1d;--cle:#3a3112;--clem:#e8c25a;--add:#173a20;--addm:#6fd38a;--del:#3d1714;--delm:#f08a80}}
 body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,Segoe UI,sans-serif;margin:0}
 main{max-width:1100px;margin:0 auto;padding:24px 16px 80px}
 h1{font-size:22px;margin:0 0 4px}
@@ -95,8 +128,9 @@ h2{font-size:18px;margin:40px 0 4px;display:flex;align-items:center;gap:10px}
 .num{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--fg);color:var(--bg);font-size:14px}
 .ou{color:var(--mute);margin:12px 0 8px;overflow-wrap:anywhere}
 p,li{max-width:75ch}
-.legend{margin:12px 0}
-.legend span{padding:2px 8px;border-radius:4px;background:var(--cle)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0}
+.legend span{padding:2px 8px;border-radius:4px}
+.l-cle{background:var(--cle)}.l-add{background:var(--add)}.l-del{background:var(--del)}
 table{border-collapse:collapse}
 .cols{margin:12px 0}
 .cols td,.cols th{border-bottom:1px solid var(--line);padding:6px 12px 6px 0;text-align:left;vertical-align:top;overflow-wrap:anywhere}
@@ -105,16 +139,18 @@ table{border-collapse:collapse}
 .code code{font:13px/1.55 Consolas,ui-monospace,monospace;white-space:pre;tab-size:4}
 .code .m{width:14px;text-align:center;font-weight:700;user-select:none;color:var(--clem)}
 tr.cle{background:var(--cle)}
+tr.add{background:var(--add)}tr.add .m{color:var(--addm)}
+tr.del{background:var(--del)}tr.del .m{color:var(--delm)}tr.del code{text-decoration:line-through}
 .warn{border-left:3px solid var(--clem);padding:4px 12px;margin:12px 0}
 </style></head><body><main>
 <h1>${spec.titre}</h1>
 ${spec.contexte ? `<p class="ou">${spec.contexte}</p>` : ''}
 <p><b>En résumé :</b> ${spec.resume}</p>
-${nbExtraits.reperes ? '<p class="legend"><span>► ligne importante à lire</span></p>' : ''}
+${legende ? `<p class="legend">${legende}</p>` : ''}
 ${corps}
 </main></body></html>
 `;
 
 fs.mkdirSync(path.dirname(path.resolve(outPath)), { recursive: true });
 fs.writeFileSync(outPath, html, 'utf8');
-console.log(`ok ${outPath} : ${spec.etapes.length} étapes, ${nbExtraits.extraits} extraits, ${nbExtraits.reperes} lignes importantes`);
+console.log(`ok ${outPath} : ${spec.etapes.length} étapes, ${nbExtraits.extraits} extraits, ${nbExtraits.reperes} lignes importantes, ${nbExtraits.ajouts} ajouts, ${nbExtraits.suppr} suppressions`);
