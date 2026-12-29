@@ -27,14 +27,24 @@
     },
     {
       "titre": "Correction proposée",
-      "texte": "Signaler le taux à 0 au lieu de l'appliquer sans rien dire.",
+      "texte": "Signaler le taux à 0 au lieu de l'appliquer sans rien dire. C'est le <b>test sur le taux</b> qui change le comportement.",
       "code": {
         "fichier": "exemple-source.cs",
         "de": "if (commande.Client.EstFidele)",
         "a": "total -=",
         "suppr": ["total -="],
         "ajouts": [
-          { "apres": "total -=", "lignes": ["total -= total * LireTauxFidelite();"] }
+          {
+            "apres": "if (commande.Client.EstFidele)",
+            "lignes": [
+              "{",
+              "    decimal taux = parametres.Lire(\"REMISE\", \"FIDELITE\");",
+              "    if (taux == 0) journal.Avertir(\"Taux de remise fidélité à 0\");",
+              "    total -= total * taux;",
+              "}"
+            ],
+            "cles": ["if (taux == 0)"]
+          }
         ]
       }
     },

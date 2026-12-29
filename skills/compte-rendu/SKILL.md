@@ -54,9 +54,10 @@ La phrase de résumé doit suffire à comprendre. Les étapes donnent le détail
 |---|---|---|
 | Jaune, ► | Ligne **existante**, montrée pour expliquer | `cles` |
 | Vert, + | Ligne **à ajouter** | `ajouts` |
+| Vert, +► sur marge jaune | Ligne **importante d'un ajout**, celle dont parle le texte | `cles` dans l'ajout |
 | Rouge barré, − | Ligne **à supprimer** | `suppr` |
 
-Le jaune ne sert jamais à proposer, le vert et le rouge jamais à expliquer. La légende s'adapte toute seule aux couleurs présentes.
+Le fond de la ligne dit ce qu'elle est : jaune ou neutre pour l'existant, vert pour un ajout, rouge pour une suppression. La flèche ► dit seulement « à lire ». La marquer dans un ajout de plusieurs lignes, quand une d'elles porte l'idée, pas sur un ajout d'une seule ligne. La légende s'adapte toute seule aux couleurs présentes.
 
 ## Procédure
 
@@ -82,10 +83,10 @@ Le jaune ne sert jamais à proposer, le vert et le rouge jamais à expliquer. La
 | `texte` | À la place de `fichier` : requête SQL ou message d'erreur, une chaîne par ligne |
 | `affiche` | Remplace « chemin, ligne N » au-dessus de l'extrait |
 | `cles` | Morceaux de texte des lignes à mettre en jaune, 1 à 4 par extrait |
-| `ajouts` | Liste de `{ "apres": "repère", "lignes": ["…"] }`, ou `avant` au lieu de `apres`. Le retrait de la ligne visée est repris tout seul |
+| `ajouts` | Liste de `{ "apres": "repère", "lignes": ["…"] }`, ou `avant` au lieu de `apres`. Le retrait de la ligne visée est repris tout seul. `cles` (facultatif) : repères des lignes importantes de cet ajout |
 | `suppr` | Un repère par ligne à supprimer. Pour remplacer une ligne : `suppr` sur l'ancienne, `ajouts` après elle |
 
-- **Repères uniques** : `de` dans tout le fichier (prendre la signature complète), ceux de `ajouts` et `suppr` dans l'extrait. Sinon le script s'arrête et donne les lignes en double.
+- **Repères uniques** : `de` dans tout le fichier (prendre la signature complète), ceux de `ajouts` et `suppr` dans l'extrait, les `cles` d'un ajout parmi ses lignes. Sinon le script s'arrête et donne les lignes en double.
 - **Jamais de code existant recopié dans la spec** : le script le relit dans le vrai fichier. Seules les lignes de `ajouts` y sont écrites.
 - **Correction appliquée = fiche figée** : ne plus la régénérer, ses repères ne correspondent plus au fichier.
 

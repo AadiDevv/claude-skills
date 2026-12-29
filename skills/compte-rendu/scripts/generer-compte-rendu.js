@@ -31,7 +31,7 @@ function debut(lignes, repere, fichier) {
 }
 
 const retrait = l => l.match(/^[ \t]*/)[0].length;
-const nbExtraits = { extraits: 0, reperes: 0, ajouts: 0, suppr: 0 };
+const nbExtraits = { extraits: 0, reperes: 0, ajouts: 0, ajoutsCles: 0, suppr: 0 };
 
 const rangee = (classe, signe, l) =>
   `<tr${classe ? ` class="${classe}"` : ''}><td class="m">${signe}</td><td><code>${esc(l) || ' '}</code></td></tr>`;
@@ -50,9 +50,16 @@ function lignesCode(lignes, c, nom) {
     // Les lignes ajoutées prennent le retrait de la ligne visée.
     const marge = lignes[n].slice(0, retrait(lignes[n]));
     const cible = a.avant ? avant : apres;
-    (cible[n] ??= []).push(...[].concat(a.lignes).map(l => (l ? marge + l : l)));
+    const nouvelles = [].concat(a.lignes);
+    // Lignes importantes de l'ajout : repères uniques parmi les lignes ajoutées.
+    const importantes = new Set((a.cles || []).map(r => debut(nouvelles, r, `${nom} (ajout)`)));
+    (cible[n] ??= []).push(...nouvelles.map((l, i) => ({ texte: l ? marge + l : l, cle: importantes.has(i) })));
   }
-  const ajouter = tab => (tab || []).map(l => { nbExtraits.ajouts++; return rangee('add', '+', l); });
+  const ajouter = tab => (tab || []).map(({ texte, cle }) => {
+    nbExtraits.ajouts++;
+    if (cle) nbExtraits.ajoutsCles++;
+    return cle ? rangee('add addcle', '+►', texte) : rangee('add', '+', texte);
+  });
 
   const vues = new Set();
   const html = lignes.map((l, n) => {
@@ -112,6 +119,7 @@ const corps = spec.etapes.map(rendreEtape).join('\n');
 const legende = [
   nbExtraits.reperes && '<span class="l-cle">► ligne importante à lire</span>',
   nbExtraits.ajouts && '<span class="l-add">+ ligne à ajouter</span>',
+  nbExtraits.ajoutsCles && '<span class="l-add"><b class="l-cle">+►</b> ligne importante de l\'ajout</span>',
   nbExtraits.suppr && '<span class="l-del">− ligne à supprimer</span>',
 ].filter(Boolean).join('');
 
@@ -130,16 +138,17 @@ h2{font-size:18px;margin:40px 0 4px;display:flex;align-items:center;gap:10px}
 p,li{max-width:75ch}
 .legend{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0}
 .legend span{padding:2px 8px;border-radius:4px}
-.l-cle{background:var(--cle)}.l-add{background:var(--add)}.l-del{background:var(--del)}
+.l-cle{background:var(--cle)}.legend b{padding:0 4px;border-radius:3px;color:var(--clem)}.l-add{background:var(--add)}.l-del{background:var(--del)}
 table{border-collapse:collapse}
 .cols{margin:12px 0}
 .cols td,.cols th{border-bottom:1px solid var(--line);padding:6px 12px 6px 0;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 .code{width:100%;margin:8px 0;background:var(--code);border:1px solid var(--line);border-radius:6px;display:block;overflow-x:auto}
 .code td{padding:0 10px;vertical-align:top}
 .code code{font:13px/1.55 Consolas,ui-monospace,monospace;white-space:pre;tab-size:4}
-.code .m{width:14px;text-align:center;font-weight:700;user-select:none;color:var(--clem)}
+.code .m{width:24px;white-space:nowrap;text-align:center;font-weight:700;user-select:none;color:var(--clem)}
 tr.cle{background:var(--cle)}
 tr.add{background:var(--add)}tr.add .m{color:var(--addm)}
+tr.addcle .m{background:var(--cle);color:var(--clem)}tr.addcle code{font-weight:700}
 tr.del{background:var(--del)}tr.del .m{color:var(--delm)}tr.del code{text-decoration:line-through}
 .warn{border-left:3px solid var(--clem);padding:4px 12px;margin:12px 0}
 </style></head><body><main>
