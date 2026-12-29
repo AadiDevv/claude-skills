@@ -16,8 +16,9 @@ description: >
 
 # Guide de modification WinDev (HTML surligné)
 
-Sous-skill de [`windev`](../windev/SKILL.md) : la lecture du code se fait dans la
-conversion texte, ce skill ne couvre que la mise en forme du livrable.
+Sous-skill de [`windev`](../windev/SKILL.md) : la lecture du code se fait avec le
+skill `wdtool` sur `C:\ProjetsWINDEV\ALPHA` (jamais sur `N:`), ce skill ne couvre
+que la mise en forme du livrable.
 
 ## Pourquoi
 
@@ -28,10 +29,16 @@ de tout remplacer par copier-coller.
 
 ## Procédure
 
-1. **Lire** le code dans la conversion texte (skill `windev`) et noter les numéros
-   de ligne **du fichier .wdw converti** : premier et dernier ligne du code de
-   chaque événement (`from` / `to`, sans la ligne `code : |1+`), et les lignes
-   d'ancrage des modifications.
+1. **Extraire** chaque événement ou procédure à modifier dans un fichier du
+   scratchpad, avec wdtool, depuis Git Bash (la redirection PowerShell changerait
+   l'encodage). `tail -n +2` retire la ligne d'en-tête `// === … ===`, pour que les
+   numéros de ligne du fichier soient ceux de la section :
+   ```bash
+   "<wdtool.exe>" code --raw --procedure "<Nom ou CHAMP#n>" "<fichier .wdw>" | tail -n +2 > "<scratchpad>/<Nom>.wl"
+   ```
+   Noter ensuite `from` / `to` (première et dernière ligne du code, en général
+   `1` et le nombre de lignes) et les lignes d'ancrage des modifications. Dans la
+   spec, donner ce fichier en `source` avec `"indentYaml": 0`.
 2. **Écrire la spec JSON** dans le scratchpad, sur le modèle de
    [`exemples/sprint24-FPlanningVersIPaie.json`](exemples/sprint24-FPlanningVersIPaie.json).
 3. **Générer** :
@@ -53,18 +60,19 @@ de tout remplacer par copier-coller.
   "titre": "Sprint N : ce que fait la modif",
   "titreOnglet": "Sprint N Element",
   "sousTitre": "Fenêtre <b>FNom</b> · Composant X",
-  "source": "N:/dev/cyril/Conversion_WINDEV_TXT/.../FNom.wdw",
+  "source": "<scratchpad>/BTN_Y#18.wl",
+  "indentYaml": 0,
   "etapes": [
     { "titre": "Créer les champs", "ou": ["Champ <b>TABLE</b>", "Colonnes"],
       "alerte": "Point piège en gras",
       "tableau": { "entetes": ["Nom", "Type", "Titre"], "lignes": [["COL_X", "Texte", "X"]] } },
     { "titre": "Bouton Y", "ou": ["Champ <b>BTN_Y</b>", "événement <b>Clic</b>"],
       "notes": ["ce qui change, en une ligne par point"],
-      "from": 297, "to": 415,
-      "appends": { "308": ", COL_X" },
-      "after":   { "367": ["\t\t\tligne ajoutée après la 367"] },
-      "before":  { "300": ["ligne ajoutée avant la 300"] },
-      "suppr":   [310] },
+      "from": 1, "to": 119,
+      "appends": { "12": ", COL_X" },
+      "after":   { "71": ["\t\t\tligne ajoutée après la 71"] },
+      "before":  { "4": ["ligne ajoutée avant la 4"] },
+      "suppr":   [14] },
     { "titre": "Tester", "liste": ["cas 1", "cas 2"] }
   ]
 }
